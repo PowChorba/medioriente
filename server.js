@@ -28,7 +28,7 @@ app.use(express.static(__dirname));
 
 function getConfig() {
   if (!fs.existsSync(CONFIG_FILE)) {
-    const def = { username: 'admin', password: 'malabia1358' };
+    const def = { username: 'admin', password: 'medioriente' };
     fs.writeFileSync(CONFIG_FILE, JSON.stringify(def, null, 2));
     return def;
   }
