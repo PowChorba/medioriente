@@ -26,3 +26,9 @@
   to = "/.netlify/functions/change-password"
   status = 200
   force = true
+
+# Raíz del sitio sirve el menú directamente
+[[redirects]]
+  from = "/"
+  to = "/menu.html"
+  status = 200

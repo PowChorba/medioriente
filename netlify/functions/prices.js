@@ -1,14 +1,25 @@
-const { getStore } = require('@netlify/blobs');
 const { getToken, verifyToken } = require('./_auth');
 
-const DEFAULT_PRICES = require('../../data/prices.json');
+// Cargamos los precios default con fallback por si el path falla en el bundle
+let DEFAULT_PRICES;
+try {
+  DEFAULT_PRICES = require('../../data/prices.json');
+} catch {
+  DEFAULT_PRICES = { categories: [] };
+}
 
 exports.handler = async (event) => {
   // GET — público, retorna los precios actuales
   if (event.httpMethod === 'GET') {
-    const store = getStore('prices');
-    const data = await store.get('menu', { type: 'json' }).catch(() => null);
-    return respond(200, data || DEFAULT_PRICES);
+    // Intentamos leer de Blobs; si falla por cualquier motivo usamos los precios default
+    try {
+      const { getStore } = require('@netlify/blobs');
+      const store = getStore('prices');
+      const data = await store.get('menu', { type: 'json' });
+      return respond(200, data || DEFAULT_PRICES);
+    } catch {
+      return respond(200, DEFAULT_PRICES);
+    }
   }
 
   // PUT — requiere autenticación
@@ -24,9 +35,14 @@ exports.handler = async (event) => {
       return respond(400, { error: 'Formato inválido' });
     }
 
-    const store = getStore('prices');
-    await store.set('menu', JSON.stringify(data));
-    return respond(200, { success: true });
+    try {
+      const { getStore } = require('@netlify/blobs');
+      const store = getStore('prices');
+      await store.set('menu', JSON.stringify(data));
+      return respond(200, { success: true });
+    } catch {
+      return respond(500, { error: 'No se pudieron guardar los precios' });
+    }
   }
 
   return { statusCode: 405, body: '' };
