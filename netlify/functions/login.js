@@ -1,4 +1,3 @@
-const { getStore } = require('@netlify/blobs');
 const { createToken } = require('./_auth');
 
 exports.handler = async (event) => {
@@ -10,9 +9,16 @@ exports.handler = async (event) => {
 
   const { username, password } = body;
 
-  // Contraseña: primero Blobs (si fue cambiada desde el panel), sino variable de entorno
-  const store = getStore('config');
-  const storedPass = await store.get('admin-password').catch(() => null);
+  // Intentamos leer contraseña cambiada desde el panel; si Blobs falla usamos env var
+  let storedPass = null;
+  try {
+    const { getStore } = require('@netlify/blobs');
+    const store = getStore('config');
+    storedPass = await store.get('admin-password').catch(() => null);
+  } catch {
+    // Blobs no disponible, se usa env var
+  }
+
   const validPass = storedPass || process.env.ADMIN_PASSWORD || 'medioriente';
   const validUser = process.env.ADMIN_USERNAME || 'admin';
 
