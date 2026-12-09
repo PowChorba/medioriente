@@ -1,0 +1,275 @@
+{
+  "categories": [
+    {
+      "id": "mostrador",
+      "title": "Para el mostrador",
+      "items": [
+        {
+          "id": "lehmeyun",
+          "name": "Lehmeyun",
+          "note": "",
+          "price": 3300
+        },
+        {
+          "id": "lehmeyun-mini",
+          "name": "Lehmeyun míni",
+          "note": "",
+          "price": 2900
+        },
+        {
+          "id": "lehmeyun-queso-verdeo",
+          "name": "Lehmeyun de queso y verdeo",
+          "note": "",
+          "price": 3500
+        },
+        {
+          "id": "lehmeyun-verdura-queso",
+          "name": "Lehmeyun de verdura y queso",
+          "note": "",
+          "price": 3500
+        },
+        {
+          "id": "shawarma",
+          "name": "Shawarma",
+          "note": "",
+          "price": 16000
+        },
+        {
+          "id": "falafel-mostrador",
+          "name": "Falafel",
+          "note": "",
+          "price": 14000
+        },
+        {
+          "id": "pan-chico",
+          "name": "Pan chico",
+          "note": "x5 unidades",
+          "price": 4000
+        }
+      ]
+    },
+    {
+      "id": "heladera",
+      "title": "Productos de Heladera",
+      "items": [
+        {
+          "id": "basterma",
+          "name": "Basterma",
+          "note": "100 gr",
+          "price": 18000
+        },
+        {
+          "id": "berenjena-frita",
+          "name": "Berenjena frita",
+          "note": "",
+          "price": 4500
+        },
+        {
+          "id": "ensalada-belen",
+          "name": "Ensalada Belén",
+          "note": "",
+          "price": 6500
+        },
+        {
+          "id": "falafel-heladera",
+          "name": "Falafel",
+          "note": "x8 unidades",
+          "price": 6800
+        },
+        {
+          "id": "pastas",
+          "name": "Pastas",
+          "note": "Hommus · Puré de berenjena · Muhamara\nHommus saborizados: aceituna / morrón / albahaca",
+          "price": 5300,
+          "suffix": " c/u"
+        },
+        {
+          "id": "keofte-crudo",
+          "name": "Keofte crudo",
+          "note": "",
+          "price": 6800
+        },
+        {
+          "id": "keofte",
+          "name": "Keofte",
+          "note": "x2 unidades",
+          "price": 6600
+        },
+        {
+          "id": "keofte-pollo",
+          "name": "Keofte Pollo",
+          "note": "x2 unidades",
+          "price": 6700
+        },
+        {
+          "id": "keofte-vegge",
+          "name": "Keofte Vegge",
+          "note": "x2 unidades",
+          "price": 6800
+        },
+        {
+          "id": "beorek",
+          "name": "Beorek",
+          "note": "x2 unidades",
+          "price": 6600
+        },
+        {
+          "id": "boios",
+          "name": "Boios de acelga / berenjena",
+          "note": "x2 unidades",
+          "price": 6600
+        },
+        {
+          "id": "knishes",
+          "name": "Knishes",
+          "note": "x2 unidades",
+          "price": 6600
+        },
+        {
+          "id": "labash",
+          "name": "Labash",
+          "note": "x10 unidades",
+          "price": 7200
+        },
+        {
+          "id": "mante",
+          "name": "Mante",
+          "note": "",
+          "price": 28000
+        },
+        {
+          "id": "mshadara",
+          "name": "Mshadara",
+          "note": "",
+          "price": 6000
+        },
+        {
+          "id": "musakka",
+          "name": "Musakka",
+          "note": "",
+          "price": 20000
+        },
+        {
+          "id": "pasha-beorek",
+          "name": "Pasha beorek",
+          "note": "",
+          "price": 6800
+        },
+        {
+          "id": "pilav",
+          "name": "Pilav a la persa",
+          "note": "",
+          "price": 6000
+        },
+        {
+          "id": "pollo-libanes",
+          "name": "Pollo a la libanesa",
+          "note": "",
+          "price": 6700
+        },
+        {
+          "id": "queso-blanco",
+          "name": "Queso blanco",
+          "note": "por kilo",
+          "price": 34000
+        },
+        {
+          "id": "queso-feta",
+          "name": "Queso feta",
+          "note": "150 gr",
+          "price": 22000
+        },
+        {
+          "id": "rolls-berenjena",
+          "name": "Rolls de berenjena",
+          "note": "x8 unidades",
+          "price": 5500
+        },
+        {
+          "id": "sarma-carne",
+          "name": "Sarma con carne",
+          "note": "x12 unidades",
+          "price": 6800
+        },
+        {
+          "id": "sarma-sin-carne",
+          "name": "Sarma sin carne",
+          "note": "x12 unidades",
+          "price": 6300
+        },
+        {
+          "id": "sinikeofte",
+          "name": "Sinikeofte",
+          "note": "",
+          "price": 15000
+        },
+        {
+          "id": "tabule",
+          "name": "Tabule",
+          "note": "",
+          "price": 5300
+        },
+        {
+          "id": "yogurt",
+          "name": "Yogurt",
+          "note": "",
+          "price": 6500
+        },
+        {
+          "id": "sfijas",
+          "name": "Sfijas de carne",
+          "note": "x3 unidades",
+          "price": 6600
+        }
+      ]
+    },
+    {
+      "id": "veggie",
+      "title": "Menú Veggie",
+      "items": [
+        {
+          "id": "lehmeyun-lentejas",
+          "name": "Lehmeyun de lentejas",
+          "note": "x2 unidades",
+          "price": 6800
+        },
+        {
+          "id": "boio-vegge",
+          "name": "Boio begge",
+          "note": "x2 unidades",
+          "price": 6800
+        }
+      ]
+    },
+    {
+      "id": "postres",
+      "title": "Postres",
+      "items": [
+        {
+          "id": "strudel",
+          "name": "Strudel",
+          "note": "",
+          "price": 4000
+        },
+        {
+          "id": "triangulo-nuez",
+          "name": "Triángulo de nuez",
+          "note": "",
+          "price": 4000
+        },
+        {
+          "id": "locum",
+          "name": "Locum",
+          "note": "por kilo",
+          "price": 40000
+        },
+        {
+          "id": "postres-general",
+          "name": "Postres",
+          "note": "precio general, por kilo",
+          "price": 40000
+        }
+      ]
+    }
+  ]
+}

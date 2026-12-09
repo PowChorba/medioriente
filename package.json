@@ -1,0 +1,13 @@
+{
+  "name": "panaderia-medio-oriente",
+  "version": "1.0.0",
+  "description": "Sistema de gestión de precios",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0",
+    "express": "^4.18.2"
+  }
+}

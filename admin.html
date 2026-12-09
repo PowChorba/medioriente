@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Panadería Medio Oriente</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #b89a30;
+      --gold-light: #cca93a;
+      --bg: #f5f2ea;
+      --white: #fff;
+      --text: #111;
+      --muted: #888;
+      --border: #e0dbd0;
+      --danger: #d9534f;
+      --success: #3a9a5c;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── LOGIN ─────────────────────────────── */
+    #loginScreen {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .login-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 40px 32px 36px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.13);
+    }
+
+    .login-brand {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .login-brand h1 {
+      font-size: 1.25rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .login-brand p {
+      color: var(--gold);
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 5px;
+    }
+
+    .field { margin-bottom: 16px; }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .field input {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-size: 1rem;
+      outline: none;
+      background: #fafaf8;
+      transition: border-color 0.18s;
+    }
+
+    .field input:focus { border-color: var(--gold); background: var(--white); }
+
+    .error-msg {
+      background: #fdf0ef;
+      color: var(--danger);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .btn-gold {
+      width: 100%;
+      height: 44px;
+      background: var(--gold);
+      color: white;
+      border: none;
+      border-radius: 9px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: background 0.18s;
+    }
+
+    .btn-gold:hover { background: var(--gold-light); }
+    .btn-gold:disabled { background: #bbb; cursor: not-allowed; }
+
+    /* ── ADMIN PANEL ───────────────────────── */
+    #adminPanel { display: none; }
+
+    .top-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 8px rgba(0,0,0,0.07);
+    }
+
+    .top-bar-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .top-bar h1 {
+      font-size: 1rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-bar h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .top-bar-actions { display: flex; gap: 8px; flex-shrink: 0; }
+
+    .btn-outline {
+      height: 34px;
+      padding: 0 14px;
+      background: none;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all 0.18s;
+      white-space: nowrap;
+    }
+
+    .btn-outline:hover { border-color: var(--danger); color: var(--danger); }
+
+    .btn-outline.change-pass:hover { border-color: var(--gold); color: var(--gold); }
+
+    .admin-main {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 24px 16px 110px;
+    }
+
+    /* ── CATEGORY CARDS ────────────────────── */
+    .cat-card {
+      background: var(--white);
+      border-radius: 12px;
+      margin-bottom: 20px;
+      overflow: hidden;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+    }
+
+    .cat-title {
+      padding: 13px 20px;
+      border-bottom: 1px solid #f0ece3;
+      background: #faf7f0;
+    }
+
+    .cat-title h2 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold);
+    }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      padding: 11px 20px;
+      border-bottom: 1px solid #f5f2ea;
+      gap: 10px;
+    }
+
+    .item-row:last-child { border-bottom: none; }
+
+    .item-info { flex: 1; min-width: 0; }
+
+    .item-name {
+      font-size: 0.93rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .item-note {
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .price-wrap {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .price-symbol {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .price-input {
+      width: 92px;
+      height: 38px;
+      padding: 0 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      text-align: right;
+      outline: none;
+      background: #fafaf8;
+      transition: border-color 0.18s, background 0.18s;
+      -moz-appearance: textfield;
+    }
+
+    .price-input::-webkit-outer-spin-button,
+    .price-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+    .price-input:focus { border-color: var(--gold); background: var(--white); }
+    .price-input.dirty { border-color: var(--gold); background: #fdfbf0; }
+    .price-input.invalid { border-color: var(--danger); background: #fff5f5; }
+
+    .price-suffix { font-size: 0.78rem; color: var(--muted); }
+
+    /* ── SAVE BAR ──────────────────────────── */
+    .save-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      padding: 14px 20px;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.09);
+    }
+
+    .save-bar-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .unsaved-label {
+      font-size: 0.85rem;
+      color: var(--gold);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .unsaved-label.show { opacity: 1; }
+
+    .btn-save {
+      flex-shrink: 0;
+      height: 46px;
+      padding: 0 36px;
+      background: var(--gold);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.18s, transform 0.1s;
+    }
+
+    .btn-save:hover { background: var(--gold-light); }
+    .btn-save:active { transform: scale(0.97); }
+    .btn-save:disabled { background: #bbb; cursor: not-allowed; transform: none; }
+
+    /* ── TOAST ─────────────────────────────── */
+    .toast {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #222;
+      color: white;
+      padding: 11px 24px;
+      border-radius: 100px;
+      font-size: 0.88rem;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s;
+      z-index: 999;
+      white-space: nowrap;
+    }
+
+    .toast.show { opacity: 1; }
+    .toast.ok { background: var(--success); }
+    .toast.err { background: var(--danger); }
+
+    /* ── MODAL (cambiar contraseña) ─────────── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 200;
+      display: none;
+    }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 32px 28px 28px;
+      width: 100%;
+      max-width: 360px;
+    }
+
+    .modal-box h2 {
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn-cancel {
+      flex: 1;
+      height: 42px;
+      background: none;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .btn-cancel:hover { border-color: #aaa; color: var(--text); }
+
+    .btn-confirm {
+      flex: 1;
+      height: 42px;
+      background: var(--gold);
+      color: white;
+      border: none;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-confirm:hover { background: var(--gold-light); }
+
+    .loading-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── LOGIN ──────────────────────────────────── -->
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="login-brand">
+      <h1>Panadería Medio Oriente</h1>
+      <p>Panel de administración</p>
+    </div>
+    <form id="loginForm">
+      <div class="field">
+        <label>Usuario</label>
+        <input type="text" id="usernameInput" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label>Contraseña</label>
+        <input type="password" id="passwordInput" autocomplete="current-password" required>
+      </div>
+      <div class="error-msg" id="loginError"></div>
+      <button type="submit" class="btn-gold" id="loginBtn">Ingresar</button>
+    </form>
+  </div>
+</div>
+
+<!-- ── ADMIN ──────────────────────────────────── -->
+<div id="adminPanel">
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <h1>Precios <em>Medio Oriente</em></h1>
+      <div class="top-bar-actions">
+        <button class="btn-outline change-pass" id="changePassBtn">Cambiar contraseña</button>
+        <button class="btn-outline" id="logoutBtn">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div id="categoriesContainer">
+      <div class="loading-state">Cargando precios…</div>
+    </div>
+  </main>
+
+  <div class="save-bar">
+    <div class="save-bar-inner">
+      <span class="unsaved-label" id="unsavedLabel">● Cambios sin guardar</span>
+      <button class="btn-save" id="saveBtn">Guardar cambios</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL CAMBIAR CONTRASEÑA ───────────────── -->
+<div class="modal-overlay" id="passModal">
+  <div class="modal-box">
+    <h2>Cambiar contraseña</h2>
+    <div class="field">
+      <label>Nueva contraseña</label>
+      <input type="password" id="newPassInput" placeholder="Mínimo 4 caracteres">
+    </div>
+    <div class="error-msg" id="passError"></div>
+    <div class="modal-actions">
+      <button class="btn-cancel" id="passCancelBtn">Cancelar</button>
+      <button class="btn-confirm" id="passConfirmBtn">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── TOAST ──────────────────────────────────── -->
+<div class="toast" id="toast"></div>
+
+<script>
+  const TOKEN_KEY = 'mo_admin_token';
+  let pricesData = null;
+  let isDirty = false;
+
+  // ── Auth ──────────────────────────────────────
+
+  async function checkAuth() {
+    const token = localStorage.getItem(TOKEN_KEY);
+    if (!token) { showLogin(); return; }
+    try {
+      const res = await fetch('/api/verify', {
+        headers: { 'Authorization': 'Bearer ' + token }
+      });
+      if (res.ok) { showAdmin(); loadAndRender(); }
+      else { localStorage.removeItem(TOKEN_KEY); showLogin(); }
+    } catch {
+      showAdmin();
+      loadAndRender();
+    }
+  }
+
+  function showLogin() {
+    document.getElementById('loginScreen').style.display = 'flex';
+    document.getElementById('adminPanel').style.display = 'none';
+  }
+
+  function showAdmin() {
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('adminPanel').style.display = 'block';
+  }
+
+  document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const username = document.getElementById('usernameInput').value;
+    const password = document.getElementById('passwordInput').value;
+    const btn = document.getElementById('loginBtn');
+    const errEl = document.getElementById('loginError');
+    btn.disabled = true;
+    btn.textContent = 'Ingresando…';
+    errEl.style.display = 'none';
+    try {
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      });
+      const data = await res.json();
+      if (data.success) {
+        localStorage.setItem(TOKEN_KEY, data.token);
+        showAdmin();
+        loadAndRender();
+      } else {
+        errEl.textContent = data.error || 'Error al ingresar';
+        errEl.style.display = 'block';
+      }
+    } catch {
+      errEl.textContent = 'No se pudo conectar al servidor';
+      errEl.style.display = 'block';
+    }
+    btn.disabled = false;
+    btn.textContent = 'Ingresar';
+  });
+
+  document.getElementById('logoutBtn').addEventListener('click', async () => {
+    const token = localStorage.getItem(TOKEN_KEY);
+    if (token) {
+      await fetch('/api/logout', {
+        method: 'POST',
+        headers: { 'Authorization': 'Bearer ' + token }
+      }).catch(() => {});
+    }
+    localStorage.removeItem(TOKEN_KEY);
+    isDirty = false;
+    showLogin();
+  });
+
+  // ── Prices ────────────────────────────────────
+
+  async function loadAndRender() {
+    try {
+      const res = await fetch('/api/prices');
+      pricesData = await res.json();
+      renderPrices(pricesData);
+    } catch {
+      document.getElementById('categoriesContainer').innerHTML =
+        '<div class="loading-state">Error al cargar los precios. Recargá la página.</div>';
+    }
+  }
+
+  function renderPrices(data) {
+    const container = document.getElementById('categoriesContainer');
+    container.innerHTML = data.categories.map(cat => `
+      <div class="cat-card">
+        <div class="cat-title"><h2>${esc(cat.title)}</h2></div>
+        ${cat.items.map(item => `
+          <div class="item-row">
+            <div class="item-info">
+              <div class="item-name">${esc(item.name)}</div>
+              ${item.note ? `<div class="item-note">${esc(item.note).replace(/\n/g, ' · ')}</div>` : ''}
+            </div>
+            <div class="price-wrap">
+              <span class="price-symbol">$</span>
+              <input
+                type="number"
+                class="price-input"
+                data-id="${item.id}"
+                data-cat="${cat.id}"
+                value="${item.price}"
+                min="0"
+                step="1"
+              >
+              ${item.suffix ? `<span class="price-suffix">${esc(item.suffix)}</span>` : ''}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `).join('');
+
+    container.querySelectorAll('.price-input').forEach(inp => {
+      inp.addEventListener('input', () => {
+        setDirty(true);
+        const v = parseInt(inp.value, 10);
+        inp.classList.toggle('invalid', isNaN(v) || v < 0);
+        inp.classList.toggle('dirty', !isNaN(v) && v >= 0);
+      });
+    });
+
+    setDirty(false);
+  }
+
+  function setDirty(val) {
+    isDirty = val;
+    document.getElementById('unsavedLabel').classList.toggle('show', val);
+  }
+
+  // ── Save ──────────────────────────────────────
+
+  document.getElementById('saveBtn').addEventListener('click', saveChanges);
+
+  async function saveChanges() {
+    const inputs = document.querySelectorAll('.price-input');
+    let hasErrors = false;
+    inputs.forEach(inp => {
+      const v = parseInt(inp.value, 10);
+      if (isNaN(v) || v < 0) { inp.classList.add('invalid'); hasErrors = true; }
+    });
+    if (hasErrors) { showToast('Corregí los precios marcados en rojo', 'err'); return; }
+
+    const updated = JSON.parse(JSON.stringify(pricesData));
+    inputs.forEach(inp => {
+      const cat = updated.categories.find(c => c.id === inp.dataset.cat);
+      if (cat) {
+        const item = cat.items.find(i => i.id === inp.dataset.id);
+        if (item) item.price = parseInt(inp.value, 10);
+      }
+    });
+
+    const btn = document.getElementById('saveBtn');
+    btn.disabled = true;
+    btn.textContent = 'Guardando…';
+
+    try {
+      const token = localStorage.getItem(TOKEN_KEY);
+      const res = await fetch('/api/prices', {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + token
+        },
+        body: JSON.stringify(updated)
+      });
+      if (res.ok) {
+        pricesData = updated;
+        setDirty(false);
+        inputs.forEach(inp => inp.classList.remove('dirty', 'invalid'));
+        showToast('Cambios guardados correctamente', 'ok');
+      } else if (res.status === 401) {
+        localStorage.removeItem(TOKEN_KEY);
+        showLogin();
+        showToast('Sesión expirada, ingresá nuevamente', 'err');
+      } else {
+        showToast('Error al guardar. Intentá de nuevo.', 'err');
+      }
+    } catch {
+      showToast('No se pudo conectar al servidor', 'err');
+    }
+
+    btn.disabled = false;
+    btn.textContent = 'Guardar cambios';
+  }
+
+  window.addEventListener('beforeunload', e => {
+    if (isDirty) { e.preventDefault(); e.returnValue = ''; }
+  });
+
+  // ── Cambiar contraseña ────────────────────────
+
+  const passModal = document.getElementById('passModal');
+
+  document.getElementById('changePassBtn').addEventListener('click', () => {
+    document.getElementById('newPassInput').value = '';
+    document.getElementById('passError').style.display = 'none';
+    passModal.style.display = 'flex';
+    setTimeout(() => document.getElementById('newPassInput').focus(), 50);
+  });
+
+  document.getElementById('passCancelBtn').addEventListener('click', () => {
+    passModal.style.display = 'none';
+  });
+
+  document.getElementById('passConfirmBtn').addEventListener('click', async () => {
+    const newPass = document.getElementById('newPassInput').value;
+    const errEl = document.getElementById('passError');
+    if (!newPass || newPass.length < 4) {
+      errEl.textContent = 'Debe tener al menos 4 caracteres';
+      errEl.style.display = 'block';
+      return;
+    }
+    errEl.style.display = 'none';
+    const token = localStorage.getItem(TOKEN_KEY);
+    try {
+      const res = await fetch('/api/change-password', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + token
+        },
+        body: JSON.stringify({ newPassword: newPass })
+      });
+      const data = await res.json();
+      if (data.success) {
+        passModal.style.display = 'none';
+        showToast('Contraseña actualizada', 'ok');
+      } else {
+        errEl.textContent = data.error || 'Error al cambiar la contraseña';
+        errEl.style.display = 'block';
+      }
+    } catch {
+      errEl.textContent = 'No se pudo conectar al servidor';
+      errEl.style.display = 'block';
+    }
+  });
+
+  // ── Toast ─────────────────────────────────────
+
+  let toastTimer;
+  function showToast(msg, type) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.className = 'toast show ' + (type || '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+  }
+
+  // ── Utils ─────────────────────────────────────
+
+  function esc(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  // ── Init ──────────────────────────────────────
+  checkAuth();
+</script>
+</body>
+</html>

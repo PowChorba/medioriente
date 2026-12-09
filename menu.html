@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panadería Medio Oriente — Lista de Precios</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: #f8f8f4;
+      color: #111111;
+      padding: 24px 16px 48px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 32px 16px 24px;
+      border-bottom: 2px solid #b89a30;
+      margin-bottom: 28px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      color: #111111;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    header p {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: #b89a30;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    section {
+      margin-bottom: 32px;
+    }
+
+    section h2 {
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #b89a30;
+      border-bottom: 1px solid #d4cc9a;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+
+    ul { list-style: none; }
+
+    ul li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 7px 0;
+      border-bottom: 1px dotted #ccccbc;
+      font-size: 0.97rem;
+    }
+
+    ul li:last-child { border-bottom: none; }
+
+    .nombre {
+      flex: 1;
+      padding-right: 12px;
+      line-height: 1.4;
+    }
+
+    .precio {
+      font-weight: bold;
+      white-space: nowrap;
+      color: #111111;
+      font-size: 1rem;
+    }
+
+    .nota {
+      font-size: 0.78rem;
+      color: #888877;
+      display: block;
+      margin-top: 2px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.8rem;
+      color: #aaa;
+      font-style: italic;
+    }
+
+    .loading-msg {
+      text-align: center;
+      color: #b89a30;
+      padding: 40px 0;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Panadería Medio Oriente</h1>
+  <p>Lista de productos y precios</p>
+</header>
+
+<div id="menuContainer">
+  <div class="loading-msg">Cargando…</div>
+</div>
+
+<footer>
+  <p><b>Horarios:</b><br>Martes a sábados: 08hs hasta 20hs<br>Domingos y Lunes: 09hs hasta 13hs</p>
+  <br>
+  <p><b>Consultá disponibilidad</b><br>Tel: 4772-9541 / 4777-8737<br>Whatsapp: 11-5110-1613</p>
+</footer>
+
+<script>
+  function formatPrice(n, suffix) {
+    return '$' + n.toLocaleString('es-AR') + (suffix || '');
+  }
+
+  function esc(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  function renderMenu(data) {
+    const container = document.getElementById('menuContainer');
+    container.innerHTML = data.categories.map(cat => `
+      <section>
+        <h2>${esc(cat.title)}</h2>
+        <ul>
+          ${cat.items.map(item => `
+            <li>
+              <span class="nombre">
+                ${esc(item.name)}
+                ${item.note ? `<span class="nota">${esc(item.note).replace(/\n/g, '<br>')}</span>` : ''}
+              </span>
+              <span class="precio">${formatPrice(item.price, item.suffix)}</span>
+            </li>
+          `).join('')}
+        </ul>
+      </section>
+    `).join('');
+  }
+
+  async function init() {
+    try {
+      const res = await fetch('/api/prices');
+      if (!res.ok) throw new Error();
+      const data = await res.json();
+      renderMenu(data);
+    } catch {
+      document.getElementById('menuContainer').innerHTML =
+        '<div class="loading-msg">No se pudo cargar la lista de precios.</div>';
+    }
+  }
+
+  init();
+</script>
+
+</body>
+</html>
