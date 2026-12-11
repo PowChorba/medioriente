@@ -1,4 +1,5 @@
 const { createToken } = require('./_auth');
+const { getConfiguredStore } = require('./_store');
 
 exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') return { statusCode: 405, body: '' };
@@ -9,11 +10,9 @@ exports.handler = async (event) => {
 
   const { username, password } = body;
 
-  // Intentamos leer contraseña cambiada desde el panel; si Blobs falla usamos env var
   let storedPass = null;
   try {
-    const { getStore } = require('@netlify/blobs');
-    const store = getStore('config');
+    const store = getConfiguredStore('config');
     storedPass = await store.get('admin-password').catch(() => null);
   } catch {
     // Blobs no disponible, se usa env var

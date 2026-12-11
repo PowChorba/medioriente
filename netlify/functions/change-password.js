@@ -1,4 +1,5 @@
 const { getToken, verifyToken } = require('./_auth');
+const { getConfiguredStore } = require('./_store');
 
 exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') return { statusCode: 405, body: '' };
@@ -17,12 +18,11 @@ exports.handler = async (event) => {
   }
 
   try {
-    const { getStore } = require('@netlify/blobs');
-    const store = getStore('config');
+    const store = getConfiguredStore('config');
     await store.set('admin-password', newPassword);
     return respond(200, { success: true });
-  } catch {
-    return respond(500, { error: 'No se pudo guardar la contraseña' });
+  } catch (err) {
+    return respond(500, { error: 'No se pudo guardar: ' + (err.message || String(err)) });
   }
 };
 

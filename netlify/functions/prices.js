@@ -1,6 +1,6 @@
 const { getToken, verifyToken } = require('./_auth');
+const { getConfiguredStore } = require('./_store');
 
-// Cargamos los precios default con fallback por si el path falla en el bundle
 let DEFAULT_PRICES;
 try {
   DEFAULT_PRICES = require('../../data/prices.json');
@@ -11,10 +11,8 @@ try {
 exports.handler = async (event) => {
   // GET — público, retorna los precios actuales
   if (event.httpMethod === 'GET') {
-    // Intentamos leer de Blobs; si falla por cualquier motivo usamos los precios default
     try {
-      const { getStore } = require('@netlify/blobs');
-      const store = getStore('prices');
+      const store = getConfiguredStore('prices');
       const data = await store.get('menu', { type: 'json' });
       return respond(200, data || DEFAULT_PRICES);
     } catch {
@@ -27,6 +25,7 @@ exports.handler = async (event) => {
     if (!verifyToken(getToken(event))) {
       return respond(401, { error: 'No autorizado' });
     }
+
     let data;
     try { data = JSON.parse(event.body || '{}'); }
     catch { return respond(400, { error: 'JSON inválido' }); }
@@ -36,8 +35,7 @@ exports.handler = async (event) => {
     }
 
     try {
-      const { getStore } = require('@netlify/blobs');
-      const store = getStore('prices');
+      const store = getConfiguredStore('prices');
       await store.set('menu', JSON.stringify(data));
       return respond(200, { success: true });
     } catch (err) {
