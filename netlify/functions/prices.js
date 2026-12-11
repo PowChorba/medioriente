@@ -40,8 +40,8 @@ exports.handler = async (event) => {
       const store = getStore('prices');
       await store.set('menu', JSON.stringify(data));
       return respond(200, { success: true });
-    } catch {
-      return respond(500, { error: 'No se pudieron guardar los precios' });
+    } catch (err) {
+      return respond(500, { error: 'Error al guardar: ' + (err.message || String(err)) });
     }
   }
 

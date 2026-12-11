@@ -654,7 +654,12 @@
         showLogin();
         showToast('Sesión expirada, ingresá nuevamente', 'err');
       } else {
-        showToast('Error al guardar. Intentá de nuevo.', 'err');
+        try {
+          const errData = await res.json();
+          showToast(errData.error || 'Error al guardar. Intentá de nuevo.', 'err');
+        } catch {
+          showToast('Error al guardar (status ' + res.status + ')', 'err');
+        }
       }
     } catch {
       showToast('No se pudo conectar al servidor', 'err');
